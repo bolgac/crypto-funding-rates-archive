@@ -361,6 +361,7 @@ Found a data discrepancy, an endpoint issue, or want to improve parsing/validati
 3. For new data sources, new symbols (add to `assets.py`), or schema changes, please **[open an Issue](https://github.com/bolgac/ai-llm-pricing-tracker/issues/new)** first so we can discuss format and source reliability.
 
 All contributors are expected to follow the **[Contributor Covenant](https://www.contributor-covenant.org/)**.
+
 ---
 
 ## 📄 License
