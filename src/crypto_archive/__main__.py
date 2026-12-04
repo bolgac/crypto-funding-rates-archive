@@ -1,4 +1,3 @@
-"""Allow `python -m crypto_archive` usage."""
 import sys
 
 from .cli import main

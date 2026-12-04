@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from .models import ASSETS, GRANULARITIES, SENTIMENT_LABELS, MarketRecord
+from .models import GRANULARITIES, MarketRecord
 
 
 def validate_record(record: MarketRecord) -> list[str]:
@@ -8,33 +8,22 @@ def validate_record(record: MarketRecord) -> list[str]:
 
     if record.granularity not in GRANULARITIES:
         errors.append(f"invalid granularity: {record.granularity!r}")
-    if record.asset not in ASSETS:
-        errors.append(f"invalid asset: {record.asset!r}")
+    if not record.symbol or not isinstance(record.symbol, str):
+        errors.append("symbol must be a non-empty string")
+    if not record.exchange:
+        errors.append("exchange must be a non-empty string")
 
-    if record.sentiment_value is not None:
-        if not (0 <= record.sentiment_value <= 100):
-            errors.append(
-                f"sentiment_value out of range: {record.sentiment_value}"
-            )
-    if (
-        record.sentiment_label is not None
-        and record.sentiment_label not in SENTIMENT_LABELS
+    if record.fear_greed_index is not None and not (
+        0 <= record.fear_greed_index <= 100
     ):
-        errors.append(f"invalid sentiment_label: {record.sentiment_label!r}")
+        errors.append(f"fear_greed_index out of range: {record.fear_greed_index}")
 
-    if (
-        record.funding_interval_hours is not None
-        and record.funding_interval_hours <= 0
+    if record.btc_dominance is not None and not (
+        0 <= record.btc_dominance <= 100
     ):
-        errors.append("funding_interval_hours must be > 0")
+        errors.append(f"btc_dominance out of range: {record.btc_dominance}")
 
-    for name in (
-        "spot_price_usd",
-        "volume_24h_usd",
-        "open_interest_usd",
-        "open_interest_base",
-        "usdt_circulating_supply",
-    ):
+    for name in ("mark_price", "volume_24h_usd", "open_interest"):
         v = getattr(record, name)
         if v is not None and v < 0:
             errors.append(f"{name} must be >= 0")

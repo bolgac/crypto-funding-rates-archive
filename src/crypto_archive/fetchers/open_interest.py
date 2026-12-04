@@ -3,56 +3,92 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import Optional
 
-from ..normalization import normalize_oi_base, normalize_oi_usd
+from ..assets import BY_SYMBOL
+from ..normalization import normalize_open_interest
 from .base import HttpClient
 
-_SYMBOLS = {"BTC": "BTCUSDT",
-    "ETH": "ETHUSDT",
-    "SOL": "SOLUSDT",
-    "XRP": "XRPUSDT",
-    "BNB": "BNBUSDT",
-    "DOGE": "DOGEUSDT",
-    "SUI": "SUIUSDT",
-    "AVAX": "AVAXUSDT",
-    "LINK": "LINKUSDT",
-    "USDC": "USDCUSDT"}
 
 class OpenInterestFetcher:
-    """Açık pozisyon. Primary: Binance Futures. Fallback: Bybit v5."""
-
     def __init__(self, http: HttpClient) -> None:
         self._http = http
 
-    def fetch(
-        self, asset: str, spot_price: Optional[Decimal]
-    ) -> tuple[Optional[Decimal], Optional[Decimal], str]:
-        if asset not in _SYMBOLS:
-            return None, None, "oi-n/a"
-        sym = _SYMBOLS[asset]
+    def fetch_for(
+        self, exchange: str, asset: str, mark_price: Optional[Decimal]
+    ) -> tuple[Optional[Decimal], str]:
+        cfg = BY_SYMBOL.get(asset)
+        if cfg is None :
+            return None, ""
 
-        for name, call in (
-            ("binance-oi", self._binance),
-            ("bybit-oi", self._bybit),
-        ):
+        if exchange == "binance" and cfg.binance_futures:
             try:
-                base = call(sym)
-                usd = (
-                    normalize_oi_usd(base * spot_price)
-                    if (base and spot_price)
-                    else None
-                )
-                return normalize_oi_base(base), usd, name
+                base = self._binance_current(cfg.binance_futures)
+                return self._to_usd(base, mark_price), "binance-oi"
             except Exception:
-                continue
-        return None, None, "oi-failed"
+                return None, ""
 
-    def _binance(self, sym: str) -> Decimal:
+        if exchange == "bybit" and cfg.bybit_linear:
+            try:
+                base = self._bybit_current(cfg.bybit_linear)
+                return self._to_usd(base, mark_price), "bybit-oi"
+            except Exception:
+                return None, ""
+
+        return None, ""
+
+    def fetch_daily_for(
+        self, exchange: str, asset: str, mark_price: Optional[Decimal]
+    ) -> tuple[Optional[Decimal], str]:
+        cfg = BY_SYMBOL.get(asset)
+        if cfg is None:
+            return None, ""
+
+        if exchange == "binance" and cfg.binance_futures:
+            try:
+                data = self._http.get_json(
+                    f"https://fapi.binance.com/futures/data/openInterestHist"
+                    f"?symbol={cfg.binance_futures}&period=1d&limit=2"
+                )
+                if data:
+                    item = data[-2] if len(data) >= 2 else data[-1]
+                    usd = Decimal(str(item["sumOpenInterestValue"]))
+                    return normalize_open_interest(usd), "binance-oi-daily"
+            except Exception:
+                pass
+
+        if exchange == "bybit" and cfg.bybit_linear:
+            try:
+                data = self._http.get_json(
+                    f"https://api.bybit.com/v5/market/open-interest"
+                    f"?category=linear&symbol={cfg.bybit_linear}"
+                    f"&intervalTime=1d&limit=2"
+                )
+                items = data["result"]["list"]
+                if len(items) >= 2:
+                    base = Decimal(str(items[1]["openInterest"]))
+                    return self._to_usd(base, mark_price), "bybit-oi-daily"
+                if len(items) == 1:
+                    base = Decimal(str(items[0]["openInterest"]))
+                    return self._to_usd(base, mark_price), "bybit-oi-daily"
+            except Exception:
+                pass
+
+        return None, ""
+
+    @staticmethod
+    def _to_usd(
+        base: Decimal, mark_price: Optional[Decimal]
+    ) -> Optional[Decimal]:
+        if base is None or mark_price is None:
+            return None
+        return normalize_open_interest(base * mark_price)
+
+    def _binance_current(self, sym: str) -> Decimal:
         data = self._http.get_json(
             f"https://fapi.binance.com/fapi/v1/openInterest?symbol={sym}"
         )
         return Decimal(str(data["openInterest"]))
 
-    def _bybit(self, sym: str) -> Decimal:
+    def _bybit_current(self, sym: str) -> Decimal:
         data = self._http.get_json(
             f"https://api.bybit.com/v5/market/open-interest"
             f"?category=linear&symbol={sym}&intervalTime=5min&limit=1"

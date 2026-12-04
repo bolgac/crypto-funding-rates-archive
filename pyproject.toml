@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "crypto-funding-rates-archive"
-version = "1.0.0"
+version = "1.2.0"
 description = "Standalone open-source fetchers & normalizers for the Crypto Funding Rates & Market Archive dataset."
 readme = "README.md"
 requires-python = ">=3.10"

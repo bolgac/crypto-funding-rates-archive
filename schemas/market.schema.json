@@ -2,20 +2,16 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/bolgac/crypto-funding-rates-archive/main/schemas/market.schema.json",
   "title": "Crypto Funding Rates & Market Archive",
-  "description": "Envelope containing hourly and daily market snapshots for BTC, ETH, SOL and USDT.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "generated_at", "records"],
   "properties": {
-    "schema_version": { "type": "string", "const": "1.0.0" },
+    "schema_version": { "type": "string", "const": "1.2.0" },
     "generated_at": {
       "type": "string",
       "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
     },
-    "records": {
-      "type": "array",
-      "items": { "$ref": "#/$defs/record" }
-    }
+    "records": { "type": "array", "items": { "$ref": "#/$defs/record" } }
   },
   "$defs": {
     "decimal": {
@@ -28,65 +24,31 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "timestamp_utc",
-        "granularity",
-        "asset",
-        "source",
-        "spot_price_usd",
-        "volume_24h_usd",
-        "funding_rate_pct",
-        "funding_rate_8h_pct",
-        "funding_interval_hours",
-        "open_interest_usd",
-        "open_interest_base",
-        "usdt_circulating_supply",
-        "usdt_supply_change_24h_pct",
-        "sentiment_value",
-        "sentiment_label"
+        "timestamp", "granularity", "exchange", "symbol",
+        "funding_rate", "funding_rate_8h_pct",
+        "mark_price", "volume_24h_usd",
+        "open_interest", "fear_greed_index", "btc_dominance"
       ],
       "properties": {
-        "timestamp_utc": {
+        "timestamp": {
           "type": "string",
           "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
         },
         "granularity": { "type": "string", "enum": ["1h", "1d"] },
-        "asset": { "type": "string", "enum": ["BTC", "ETH", "SOL", "USDT"] },
-        "source": { "type": "string", "minLength": 1 },
-        "spot_price_usd": { "$ref": "#/$defs/decimal" },
-        "volume_24h_usd": { "$ref": "#/$defs/decimal" },
-        "funding_rate_pct": { "$ref": "#/$defs/decimal" },
+        "exchange": { "type": "string", "minLength": 1 },
+        "symbol": { "type": "string", "minLength": 1 },
+        "funding_rate": { "$ref": "#/$defs/decimal" },
         "funding_rate_8h_pct": { "$ref": "#/$defs/decimal" },
-        "funding_interval_hours": {
-          "oneOf": [
-            { "type": "integer", "minimum": 1, "maximum": 24 },
-            { "type": "null" }
-          ]
-        },
-        "open_interest_usd": { "$ref": "#/$defs/decimal" },
-        "open_interest_base": { "$ref": "#/$defs/decimal" },
-        "usdt_circulating_supply": { "$ref": "#/$defs/decimal" },
-        "usdt_supply_change_24h_pct": { "$ref": "#/$defs/decimal" },
-        "sentiment_value": {
+        "mark_price": { "$ref": "#/$defs/decimal" },
+        "volume_24h_usd": { "$ref": "#/$defs/decimal" },
+        "open_interest": { "$ref": "#/$defs/decimal" },
+        "fear_greed_index": {
           "oneOf": [
             { "type": "integer", "minimum": 0, "maximum": 100 },
             { "type": "null" }
           ]
         },
-        "sentiment_label": {
-          "oneOf": [
-            {
-              "type": "string",
-              "enum": [
-                "Extreme Fear",
-                "Fear",
-                "Neutral",
-                "Greed",
-                "Extreme Greed"
-              ]
-            },
-            { "type": "null" }
-          ]
-        }
+        "btc_dominance": { "$ref": "#/$defs/decimal" }
       }
     }
   }

@@ -2,8 +2,8 @@ from .base import HttpClient, HttpError
 from .spot import SpotFetcher
 from .funding import FundingFetcher
 from .open_interest import OpenInterestFetcher
-from .usdt_supply import UsdtSupplyFetcher
 from .sentiment import SentimentFetcher
+from .btc_dominance import BtcDominanceFetcher
 
 __all__ = [
     "HttpClient",
@@ -11,6 +11,6 @@ __all__ = [
     "SpotFetcher",
     "FundingFetcher",
     "OpenInterestFetcher",
-    "UsdtSupplyFetcher",
     "SentimentFetcher",
+    "BtcDominanceFetcher",
 ]

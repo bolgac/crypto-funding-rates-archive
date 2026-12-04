@@ -3,7 +3,6 @@ from __future__ import annotations
 import csv
 import json
 from datetime import datetime, timezone
-from io import StringIO
 from pathlib import Path
 from typing import Iterable
 
@@ -13,9 +12,7 @@ from .models import CSV_FIELDS, SCHEMA_VERSION, MarketRecord
 def _envelope(records: Iterable[MarketRecord]) -> dict:
     return {
         "schema_version": SCHEMA_VERSION,
-        "generated_at": datetime.now(timezone.utc).strftime(
-            "%Y-%m-%dT%H:%M:%SZ"
-        ),
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "records": [r.as_dict() for r in records],
     }
 
@@ -40,7 +37,6 @@ def write_min_json(records: Iterable[MarketRecord], path: Path) -> None:
 
 def write_csv(records: Iterable[MarketRecord], path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-
     with path.open("w", encoding="utf-8", newline="") as fh:
         writer = csv.DictWriter(
             fh,
