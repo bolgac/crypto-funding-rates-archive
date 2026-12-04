@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crypto-funding-rates-archive"
+version = "1.0.0"
+description = "Standalone open-source fetchers & normalizers for the Crypto Funding Rates & Market Archive dataset."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{ name = "Crypto Funding Rates & Market Archive contributors" }]
+keywords = ["crypto", "funding-rate", "market-data", "open-interest", "archive"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "jsonschema>=4"]
+
+[project.scripts]
+crypto-archive = "crypto_archive.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
