@@ -333,8 +333,8 @@ pytest -q
 
 This project is open-source under the MIT license and supported by community contributions. Donations help cover infrastructure, bandwidth, and maintenance.
 
-- ⭐ **GitHub Sponsors** — recurring support
-- ☕ **Buy Me a Coffee**
+- ⭐ **[GitHub Sponsors](https://github.com/sponsors/bolgac)** — recurring support
+- ☕ **[Buy Me a Coffee](https://www.buymeacoffee.com/bolgac)**
 
 ### Crypto (multi-network)
 
@@ -356,15 +356,16 @@ Sponsors (with permission) may be listed in project updates or release notes.
 
 Found a data discrepancy, an endpoint issue, or want to improve parsing/validation?
 
-1. Open an Issue including `timestamp`, `symbol`, `exchange`, `granularity`, and the observed vs. expected values.
-2. Or open a PR with clean, tested changes that pass schema validation and unit tests.
-3. For new data sources, new symbols (add to `assets.py`), or schema changes, please open an Issue first so we can discuss format and source reliability.
+1. **[Open an Issue](https://github.com/bolgac/ai-llm-pricing-tracker/issues/new)** including `timestamp`, `symbol`, `exchange`, `granularity`, and the observed vs. expected values.
+2. **Or [open a PR](https://github.com/bolgac/ai-llm-pricing-tracker/pulls)** with clean, tested changes that pass schema validation and unit tests.
+3. For new data sources, new symbols (add to `assets.py`), or schema changes, please **[open an Issue](https://github.com/bolgac/ai-llm-pricing-tracker/issues/new)** first so we can discuss format and source reliability.
 
+All contributors are expected to follow the **[Contributor Covenant](https://www.contributor-covenant.org/)**.
 ---
 
 ## 📄 License
 
-MIT © [bolgac](https://github.com/bolgac).  
+**[MIT](LICENSE)** © [bolgac](https://github.com/bolgac).  
 Published datasets and code in this repository are available under the MIT License.
 
 ---
