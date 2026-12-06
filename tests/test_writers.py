@@ -28,15 +28,16 @@ def _btc_1h() -> MarketRecord:
     )
 
 
-def _usdt_1h() -> MarketRecord:
+def _partial_record() -> MarketRecord:
+    """Null değerlerin doğru işlendiğini test etmek için temsili kayıt."""
     return MarketRecord(
         timestamp=datetime(2026, 12, 5, 20, 0, tzinfo=timezone.utc),
         granularity="1h",
-        exchange="bybit+bybit-peg+coingecko+alternative.me",
-        symbol="USDT",
+        exchange="bybit+coingecko+alternative.me",
+        symbol="LINKUSDT",
         funding_rate=None,
         funding_rate_8h_pct=None,
-        mark_price=Decimal("1.00000000"),
+        mark_price=None,  # Test için null
         volume_24h_usd=None,
         open_interest=None,
         fear_greed_index=62,
@@ -57,20 +58,21 @@ class TestJsonWriter(unittest.TestCase):
     def test_null_preserved(self):
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "market.json"
-            write_json([_usdt_1h()], p)
+            write_json([_partial_record()], p)
             payload = json.loads(p.read_text(encoding="utf-8"))
             r = payload["records"][0]
             self.assertIsNone(r["funding_rate"])
             self.assertIsNone(r["funding_rate_8h_pct"])
+            self.assertIsNone(r["mark_price"])
             self.assertIsNone(r["volume_24h_usd"])
             self.assertIsNone(r["open_interest"])
-            self.assertEqual(r["mark_price"], "1.00000000")
 
     def test_pretty_format(self):
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "market.json"
             write_json([_btc_1h()], p)
             text = p.read_text(encoding="utf-8")
+            # Pretty print → indent var
             self.assertIn("\n  ", text)
 
 
@@ -80,13 +82,14 @@ class TestMinJsonWriter(unittest.TestCase):
             p = Path(td) / "market.min.json"
             write_min_json([_btc_1h()], p)
             text = p.read_text(encoding="utf-8").strip()
+            # Tek satır, boşluk yok
             self.assertEqual(text.count("\n"), 0)
             self.assertNotIn(", ", text)
 
     def test_parseable(self):
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "market.min.json"
-            write_min_json([_btc_1h(), _usdt_1h()], p)
+            write_min_json([_btc_1h(), _partial_record()], p)
             payload = json.loads(p.read_text(encoding="utf-8"))
             self.assertEqual(len(payload["records"]), 2)
 
@@ -103,26 +106,28 @@ class TestCsvWriter(unittest.TestCase):
     def test_null_becomes_empty_string(self):
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "market.csv"
-            write_csv([_usdt_1h()], p)
+            write_csv([_partial_record()], p)
             with p.open(newline="") as f:
                 row = next(csv.DictReader(f))
             self.assertEqual(row["funding_rate"], "")
             self.assertEqual(row["funding_rate_8h_pct"], "")
+            self.assertEqual(row["mark_price"], "")
             self.assertEqual(row["volume_24h_usd"], "")
             self.assertEqual(row["open_interest"], "")
-            self.assertEqual(row["mark_price"], "1.00000000")
             self.assertEqual(row["fear_greed_index"], "62")
 
     def test_no_blank_lines(self):
-        """Windows \r\r\n regresyon testi — boş satır olmamalı."""
+        """Windows \\r\\r\\n regresyon testi — boş satır olmamalı."""
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "market.csv"
-            write_csv([_btc_1h(), _usdt_1h()], p)
+            write_csv([_btc_1h(), _partial_record()], p)
             raw = p.read_text(encoding="utf-8")
             lines = raw.splitlines()
+            # 1 header + 2 record = 3 satır, boş satır yok
             self.assertEqual(len(lines), 3)
             for line in lines:
                 self.assertNotEqual(line.strip(), "")
+            # CRLF çift olmamalı
             self.assertNotIn("\r\r", raw)
 
     def test_lineterminator_is_lf(self):
@@ -130,17 +135,17 @@ class TestCsvWriter(unittest.TestCase):
             p = Path(td) / "market.csv"
             write_csv([_btc_1h()], p)
             raw = p.read_bytes()
-            self.assertNotIn(b"\r", raw)
+            self.assertNotIn(b"\r", raw)  # LF only
 
     def test_roundtrip(self):
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "market.csv"
-            write_csv([_btc_1h(), _usdt_1h()], p)
+            write_csv([_btc_1h(), _partial_record()], p)
             with p.open(newline="") as f:
                 rows = list(csv.DictReader(f))
             self.assertEqual(len(rows), 2)
             self.assertEqual(rows[0]["symbol"], "BTCUSDT")
-            self.assertEqual(rows[1]["symbol"], "USDT")
+            self.assertEqual(rows[1]["symbol"], "LINKUSDT")
             self.assertEqual(
                 rows[0]["funding_rate_8h_pct"], "0.01000000"
             )
@@ -148,7 +153,7 @@ class TestCsvWriter(unittest.TestCase):
 
 class TestAllWritersAgree(unittest.TestCase):
     def test_json_and_csv_same_records(self):
-        records = [_btc_1h(), _usdt_1h()]
+        records = [_btc_1h(), _partial_record()]
         with tempfile.TemporaryDirectory() as td:
             j = Path(td) / "market.json"
             c = Path(td) / "market.csv"
@@ -162,6 +167,7 @@ class TestAllWritersAgree(unittest.TestCase):
             self.assertEqual(
                 len(json_payload["records"]), len(csv_rows)
             )
+            # Aynı symbol sırası
             json_syms = [r["symbol"] for r in json_payload["records"]]
             csv_syms = [r["symbol"] for r in csv_rows]
             self.assertEqual(json_syms, csv_syms)

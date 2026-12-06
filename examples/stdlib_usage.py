@@ -6,13 +6,14 @@ URL = "https://raw.githubusercontent.com/bolgac/crypto-funding-rates-archive/mai
 with urllib.request.urlopen(URL, timeout=30) as resp:
     payload = json.loads(resp.read().decode("utf-8"))
 
-DERIVATIVES = {
+ASSETS = {
     "BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "BNBUSDT",
-    "DOGEUSDT", "SUIUSDT", "AVAXUSDT", "LINKUSDT",
+    "DOGEUSDT", "SUIUSDT", "AVAXUSDT", "LINKUSDT", "LTCUSDT",
+    "MATICUSDT", "DOTUSDT", "ADAUSDT",
 }
 
 for row in payload["records"]:
-    if row["granularity"] == "1h" and row["symbol"] in DERIVATIVES:
+    if row["granularity"] == "1h" and row["symbol"] in ASSETS:
         print(
             f"{row['timestamp']} | {row['symbol']:10s} | "
             f"{row['exchange'].split('+')[0]:7s} | "

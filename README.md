@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong>Open, normalized historical snapshots of crypto funding rates, open interest, market metrics, and sentiment — collected in parallel from Binance and Bybit.</strong><br/>
-  Hourly (<code>1h</code>) and daily (<code>1d</code>) JSON / CSV datasets for <strong>BTC, ETH, SOL, XRP, BNB, DOGE, SUI, AVAX, LINK, USDT, and USDC</strong> — refreshed hourly (configurable), plus a <em>self-contained</em> standalone fetcher you can run yourself.
+  Hourly (<code>1h</code>) and daily (<code>1d</code>) JSON / CSV datasets for <strong>BTC, ETH, SOL, XRP, BNB, DOGE, SUI, AVAX, LINK, LTC, MATIC, DOT, and ADA</strong> — refreshed hourly (configurable), plus a <em>self-contained</em> standalone fetcher you can run yourself.
 </p>
 
 <p align="center">
@@ -41,7 +41,7 @@ This repository publishes an automated, diff-tracked market archive that is:
 
 - **Consistent**: hourly (`1h`) and daily (`1d`) snapshots with **8-hour normalized funding rates** (`funding_rate_8h_pct`) alongside the raw `funding_rate`.
 - **Dual-exchange**: every symbol is queried **independently from Binance and Bybit**. You get two records per `(symbol, granularity)` — one with `exchange` starting with `binance`, one with `bybit` — enabling cross-exchange funding spread, OI divergence, and basis analysis.
-- **Broad yet focused**: covers **BTC, ETH, SOL, XRP, BNB, DOGE, SUI, AVAX, LINK, USDT, and USDC** across spot/mark price, funding rates, 24h volume, open interest, sentiment, and BTC dominance.
+- **Broad yet focused**: covers **13 assets** (**BTC, ETH, SOL, XRP, BNB, DOGE, SUI, AVAX, LINK, LTC, MATIC, DOT, and ADA**) across mark price, funding rates, 24h volume, open interest, sentiment, and BTC dominance.
 - **Deterministic**: decimal normalization (`Decimal` + `ROUND_HALF_UP`) avoids floating-point drift; updates only commit real changes.
 - **Self-contained**: includes a standalone CLI fetcher using the Python standard library with **zero runtime dependencies**.
 
@@ -52,7 +52,7 @@ This repository publishes an automated, diff-tracked market archive that is:
 The published datasets are maintained by an automated pipeline that queries **both Binance and Bybit in parallel** for every symbol:
 
 - **Parallel primaries, not fallback** — Binance and Bybit records are produced side-by-side. If one exchange fails, the other still produces records; the run itself does not fail.
-- **Explicit source labeling** — the `exchange` field records exactly which endpoints contributed (e.g., `"binance+binance-futures+binance-oi+coingecko+alternative.me"` or `"bybit+bybit-futures+bybit-oi+coingecko+alternative.me"`).
+- **Explicit source labeling** — the `exchange` field records exactly which endpoints contributed (e.g., `"binance+binance-futures+binance-spot+binance-oi+coingecko+alternative.me"` or `"bybit+bybit-futures+bybit-spot+bybit-oi+coingecko+alternative.me"`).
 - **Decimal + `ROUND_HALF_UP`** — all numbers normalized; validated against `schemas/market.schema.json`.
 - **Diff-tracked publishing** — only when data changes does the publisher commit and push updated snapshots to `data/`.
 
@@ -79,14 +79,6 @@ The published datasets are maintained by an automated pipeline that queries **bo
 | `fear_greed_index` | Alternative.me Fear & Greed `/fng/` |
 | `btc_dominance` | CoinGecko `/global` → `data.market_cap_percentage.btc` |
 
-### Stablecoins: USDT and USDC
-
-- **Spot price + volume** come from **Coinbase Exchange USD pairs** (`USDT-USD`, `USDC-USD`) because Binance/Bybit lack direct USD stablecoin pairs. `mark_price` reflects the real USD price (typically ~0.9990–1.0010), never a hardcoded peg.
-- **Funding rate + open interest** come from the **`USDCUSDT` perpetual contract** on Binance/Bybit — the only listed stablecoin-vs-stablecoin derivatives market. USDT and USDC therefore share identical funding/OI values; only `mark_price` and `volume_24h_usd` differ.
-- If an exchange has no `USDCUSDT` perp available, that exchange's stablecoin record still produces with `funding_rate = null` and `open_interest = null` (spot data survives).
-
-**Fallback for stablecoin spot:** if Coinbase fails, CoinGecko `/simple/price` (`tether`, `usd-coin`) is used. Peg `1.00000000` is only emitted when every source fails (network-degraded mode).
-
 ---
 
 ## 📦 Datasets
@@ -102,7 +94,7 @@ The published datasets are maintained by an automated pipeline that queries **bo
 
 ### Tracked Assets
 
-Each asset is recorded **twice per granularity** — once from Binance, once from Bybit (44 records per snapshot: 11 assets × 2 exchanges × 2 granularities).
+Each asset is recorded **twice per granularity** — once from Binance, once from Bybit (**52 records** per snapshot: **13 assets** × 2 exchanges × 2 granularities).
 
 | Asset | JSON `symbol` | Data available |
 | :--- | :--- | :--- |
@@ -115,8 +107,10 @@ Each asset is recorded **twice per granularity** — once from Binance, once fro
 | `SUI` | `SUIUSDT` | same |
 | `AVAX` | `AVAXUSDT` | same |
 | `LINK` | `LINKUSDT` | same |
-| `USDT` | `USDT` | mark price (Coinbase USD), 24h volume, funding rate + 8h % (USDCUSDT perp), open interest, sentiment, BTC dominance |
-| `USDC` | `USDC` | mark price (Coinbase USD), 24h volume, funding rate + 8h % (USDCUSDT perp), open interest, sentiment, BTC dominance |
+| `LTC` | `LTCUSDT` | same |
+| `MATIC` | `MATICUSDT` | same |
+| `DOT` | `DOTUSDT` | same |
+| `ADA` | `ADAUSDT` | same |
 
 ---
 
@@ -141,7 +135,7 @@ Each record:
 | `timestamp` | ISO-8601 UTC string | no | Snapshot time (`1h` = start of hour, `1d` = midnight UTC) | `"2026-12-05T20:00:00Z"` |
 | `granularity` | enum (`"1h"`, `"1d"`) | no | Snapshot interval | `"1h"` |
 | `exchange` | string | no | Exchange label + auxiliary sources, `+`-joined | `"binance+binance-futures+binance-oi+coingecko+alternative.me"` |
-| `symbol` | string | no | Symbol (`BTCUSDT`, `USDT`, `USDC`, …) | `"BTCUSDT"` |
+| `symbol` | string | no | Symbol (`BTCUSDT`, `ETHUSDT`, …) | `"BTCUSDT"` |
 | `funding_rate` | decimal string | yes | Raw funding rate per settlement (`1h`) or yesterday's 24h sum (`1d`). `null` when unavailable | `"0.00010000"` |
 | `funding_rate_8h_pct` | decimal string | yes | 8-hour-equivalent percent, 8 decimals, `ROUND_HALF_UP` | `"0.01000000"` |
 | `mark_price` | decimal string | yes | Mark/spot price in USD (8 decimals) | `"98500.12345678"` |
@@ -189,13 +183,14 @@ URL = "https://raw.githubusercontent.com/bolgac/crypto-funding-rates-archive/mai
 with urllib.request.urlopen(URL, timeout=30) as resp:
     payload = json.loads(resp.read().decode("utf-8"))
 
-DERIVATIVES = {
+ASSETS = {
     "BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "BNBUSDT",
-    "DOGEUSDT", "SUIUSDT", "AVAXUSDT", "LINKUSDT",
+    "DOGEUSDT", "SUIUSDT", "AVAXUSDT", "LINKUSDT", "LTCUSDT",
+    "MATICUSDT", "DOTUSDT", "ADAUSDT",
 }
 
 for row in payload["records"]:
-    if row["granularity"] == "1h" and row["symbol"] in DERIVATIVES:
+    if row["granularity"] == "1h" and row["symbol"] in ASSETS:
         print(
             f"{row['timestamp']} | {row['symbol']:10s} | "
             f"{row['exchange'].split('+')[0]:7s} | "
@@ -212,9 +207,10 @@ const URL = "https://raw.githubusercontent.com/bolgac/crypto-funding-rates-archi
 const res = await fetch(URL);
 const data = await res.json();
 
-const derivatives = new Set([
+const assets = new Set([
   "BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "BNBUSDT",
-  "DOGEUSDT", "SUIUSDT", "AVAXUSDT", "LINKUSDT",
+  "DOGEUSDT", "SUIUSDT", "AVAXUSDT", "LINKUSDT", "LTCUSDT",
+  "MATICUSDT", "DOTUSDT", "ADAUSDT",
 ]);
 
 console.table(
@@ -254,7 +250,7 @@ Sample output:
 2026-12-05T20:00:00Z  bybit    98501.45789012  0.01020000  1510234567.89
 ```
 
-Full table of `1h` derivatives with funding rates:
+Full table of `1h` records across the 13 tracked symbols:
 
 ```bash
 curl -sS https://raw.githubusercontent.com/bolgac/crypto-funding-rates-archive/main/data/market.json \
@@ -314,11 +310,9 @@ Without installing:
 PYTHONPATH=src python -m crypto_archive --granularity both --output data/
 ```
 
-Each run produces 44 records (`11 symbols × 2 exchanges × 2 granularities`):
-- 18 futures records from Binance (`9 symbols × 2 granularities`)
-- 18 futures records from Bybit
-- 4 stablecoin records from Binance (`USDT/USDC × 2 granularities`)
-- 4 stablecoin records from Bybit
+Each run produces 52 records (`13 symbols × 2 exchanges × 2 granularities`):
+- 26 futures records from Binance (`13 symbols × 2 granularities`)
+- 26 futures records from Bybit (`13 symbols × 2 granularities`)
 
 ### Running Tests
 

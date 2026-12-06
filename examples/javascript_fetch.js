@@ -1,11 +1,11 @@
 const URL = "https://raw.githubusercontent.com/bolgac/crypto-funding-rates-archive/main/data/market.json";
-
 const res = await fetch(URL);
 const data = await res.json();
 
-const derivatives = new Set([
+const assets = new Set([
   "BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "BNBUSDT",
-  "DOGEUSDT", "SUIUSDT", "AVAXUSDT", "LINKUSDT",
+  "DOGEUSDT", "SUIUSDT", "AVAXUSDT", "LINKUSDT", "LTCUSDT",
+  "MATICUSDT", "DOTUSDT", "ADAUSDT",
 ]);
 
 console.table(

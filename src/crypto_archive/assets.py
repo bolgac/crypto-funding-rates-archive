@@ -39,8 +39,10 @@ REGISTRY: tuple[AssetConfig, ...] = (
     AssetConfig("SUI",  "SUIUSDT",  "SUIUSDT",  "SUI-USD",  "SUIUSDT"),
     AssetConfig("AVAX", "AVAXUSDT", "AVAXUSDT", "AVAX-USD", "AVAXUSDT"),
     AssetConfig("LINK", "LINKUSDT", "LINKUSDT", "LINK-USD", "LINKUSDT"),
-    AssetConfig("USDT", None, "USDCUSDT", "USDT-USD", "USDCUSDT", is_stablecoin=True),
-    AssetConfig("USDC", None, "USDCUSDT", "USDC-USD", "USDCUSDT", is_stablecoin=True),
+    AssetConfig("LTC",  "LTCUSDT",  "LTCUSDT",  "LTC-USD",  "LTCUSDT"),
+    AssetConfig("MATIC", "MATICUSDT", "MATICUSDT", "MATIC-USD", "MATICUSDT"),
+    AssetConfig("DOT",  "DOTUSDT",  "DOTUSDT",  "DOT-USD",  "DOTUSDT"),
+    AssetConfig("ADA",  "ADAUSDT",  "ADAUSDT",  "ADA-USD",  "ADAUSDT")
     )
 
 BY_SYMBOL: dict[str, AssetConfig] = {a.symbol: a for a in REGISTRY}

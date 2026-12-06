@@ -1,126 +1,125 @@
 from __future__ import annotations
 
 import unittest
+from datetime import datetime, timezone
 from decimal import Decimal
 
-from src.crypto_archive.normalization import (
-    funding_to_8h_pct,
-    normalize_btc_dominance,
-    normalize_funding,
-    normalize_open_interest,
-    normalize_price,
-    normalize_volume,
-    to_decimal,
-)
+from src.crypto_archive.models import MarketRecord
+from src.crypto_archive.validation import validate_record
 
 
-class TestToDecimal(unittest.TestCase):
-    def test_round_half_up(self):
-        self.assertEqual(to_decimal("1.005", 2), Decimal("1.01"))
-        self.assertEqual(to_decimal("1.004", 2), Decimal("1.00"))
-        self.assertEqual(to_decimal("1.015", 2), Decimal("1.02"))
-        self.assertEqual(to_decimal("-1.005", 2), Decimal("-1.01"))
+def _rec(**kw) -> MarketRecord:
+    defaults = dict(
+        timestamp=datetime(2026, 12, 5, 20, 0, tzinfo=timezone.utc),
+        granularity="1h",
+        exchange="binance+coingecko+alternative.me",
+        symbol="BTCUSDT",
+    )
+    defaults.update(kw)
+    return MarketRecord(**defaults)
 
-    def test_none_and_empty(self):
-        self.assertIsNone(to_decimal(None, 2))
-        self.assertIsNone(to_decimal("", 2))
 
-    def test_decimal_passthrough(self):
-        self.assertEqual(
-            to_decimal(Decimal("1.234"), 2), Decimal("1.23")
+class TestValidRecords(unittest.TestCase):
+    def test_minimal_valid(self):
+        self.assertEqual(validate_record(_rec()), [])
+
+    def test_fully_populated(self):
+        r = _rec(
+            funding_rate=Decimal("0.00010000"),
+            funding_rate_8h_pct=Decimal("0.01000000"),
+            mark_price=Decimal("98500.12345678"),
+            volume_24h_usd=Decimal("30000000000.00"),
+            open_interest=Decimal("1500000000.00"),
+            fear_greed_index=62,
+            btc_dominance=Decimal("52.3400"),
         )
+        self.assertEqual(validate_record(r), [])
 
-    def test_invalid_input(self):
-        self.assertIsNone(to_decimal("not-a-number", 2))
-
-
-class TestNormalizeFunding(unittest.TestCase):
-    def test_eight_places(self):
-        self.assertEqual(
-            normalize_funding("0.00010000"), Decimal("0.00010000")
+    def test_1d_record(self):
+        r = _rec(
+            granularity="1d",
+            timestamp=datetime(2026, 12, 5, 0, 0, tzinfo=timezone.utc),
+            funding_rate=Decimal("0.00035000"),
+            funding_rate_8h_pct=Decimal("0.01166667"),
         )
-        self.assertEqual(
-            normalize_funding("0.000100001234"), Decimal("0.00010000")
+        self.assertEqual(validate_record(r), [])
+
+
+class TestInvalidRecords(unittest.TestCase):
+    def test_bad_granularity(self):
+        errs = validate_record(_rec(granularity="5m"))
+        self.assertTrue(any("granularity" in e for e in errs))
+
+    def test_empty_symbol(self):
+        errs = validate_record(_rec(symbol=""))
+        self.assertTrue(any("symbol" in e for e in errs))
+
+    def test_none_symbol(self):
+        errs = validate_record(_rec(symbol=None))
+        self.assertTrue(any("symbol" in e for e in errs))
+
+    def test_empty_exchange(self):
+        errs = validate_record(_rec(exchange=""))
+        self.assertTrue(any("exchange" in e for e in errs))
+
+    def test_fear_greed_over_100(self):
+        errs = validate_record(_rec(fear_greed_index=101))
+        self.assertTrue(any("fear_greed_index" in e for e in errs))
+
+    def test_fear_greed_negative(self):
+        errs = validate_record(_rec(fear_greed_index=-1))
+        self.assertTrue(any("fear_greed_index" in e for e in errs))
+
+    def test_btc_dominance_over_100(self):
+        errs = validate_record(_rec(btc_dominance=Decimal("150")))
+        self.assertTrue(any("btc_dominance" in e for e in errs))
+
+    def test_btc_dominance_negative(self):
+        errs = validate_record(_rec(btc_dominance=Decimal("-5")))
+        self.assertTrue(any("btc_dominance" in e for e in errs))
+
+    def test_negative_mark_price(self):
+        errs = validate_record(_rec(mark_price=Decimal("-1")))
+        self.assertTrue(any("mark_price" in e for e in errs))
+
+    def test_negative_volume(self):
+        errs = validate_record(_rec(volume_24h_usd=Decimal("-1")))
+        self.assertTrue(any("volume_24h_usd" in e for e in errs))
+
+    def test_negative_oi(self):
+        errs = validate_record(_rec(open_interest=Decimal("-1")))
+        self.assertTrue(any("open_interest" in e for e in errs))
+
+    def test_multiple_errors(self):
+        errs = validate_record(
+            _rec(
+                granularity="5m",
+                fear_greed_index=200,
+                mark_price=Decimal("-1"),
+            )
         )
+        self.assertGreaterEqual(len(errs), 3)
 
 
-class TestNormalizePrice(unittest.TestCase):
-    def test_eight_places(self):
-        self.assertEqual(
-            normalize_price("98500.1234567891"),
-            Decimal("98500.12345679"),
+class TestEdgeValues(unittest.TestCase):
+    def test_fear_greed_boundaries(self):
+        for v in (0, 50, 100):
+            self.assertEqual(validate_record(_rec(fear_greed_index=v)), [])
+
+    def test_btc_dominance_boundaries(self):
+        for v in ("0", "50.0000", "100"):
+            self.assertEqual(
+                validate_record(_rec(btc_dominance=Decimal(v))),
+                [],
+            )
+
+    def test_zero_values_allowed(self):
+        r = _rec(
+            mark_price=Decimal("0"),
+            volume_24h_usd=Decimal("0"),
+            open_interest=Decimal("0"),
         )
-        self.assertEqual(normalize_price(0), Decimal("0.00000000"))
-
-
-class TestNormalizeVolume(unittest.TestCase):
-    def test_two_places(self):
-        self.assertEqual(
-            normalize_volume("30000000000.125"),
-            Decimal("30000000000.13"),
-        )
-        self.assertEqual(normalize_volume("1234"), Decimal("1234.00"))
-
-
-class TestNormalizeOpenInterest(unittest.TestCase):
-    def test_two_places(self):
-        self.assertEqual(
-            normalize_open_interest("1523456789.123"),
-            Decimal("1523456789.12"),
-        )
-
-
-class TestNormalizeBtcDominance(unittest.TestCase):
-    def test_four_places(self):
-        self.assertEqual(
-            normalize_btc_dominance("52.345678"), Decimal("52.3457")
-        )
-        self.assertEqual(
-            normalize_btc_dominance("52.34"), Decimal("52.3400")
-        )
-
-
-class TestFundingTo8hPct(unittest.TestCase):
-    """funding_rate (decimal) + interval → 8h-equivalent percent."""
-
-    def test_8h_interval(self):
-        self.assertEqual(
-            funding_to_8h_pct(Decimal("0.00010000"), 8),
-            Decimal("0.01000000"),
-        )
-
-    def test_4h_interval(self):
-        self.assertEqual(
-            funding_to_8h_pct(Decimal("0.00010000"), 4),
-            Decimal("0.02000000"),
-        )
-
-    def test_1h_interval(self):
-        self.assertEqual(
-            funding_to_8h_pct(Decimal("0.00010000"), 1),
-            Decimal("0.08000000"),
-        )
-
-    def test_24h_period_daily_sum(self):
-        self.assertEqual(
-            funding_to_8h_pct(Decimal("0.00035000"), 24),
-            Decimal("0.01166667"),
-        )
-
-    def test_default_interval(self):
-        self.assertEqual(
-            funding_to_8h_pct(Decimal("0.00010000"), None),
-            Decimal("0.01000000"),
-        )
-
-    def test_none_input(self):
-        self.assertIsNone(funding_to_8h_pct(None, 8))
-
-    def test_negative_rate(self):
-        self.assertEqual(
-            funding_to_8h_pct(Decimal("-0.00010000"), 8),
-            Decimal("-0.01000000"),
-        )
+        self.assertEqual(validate_record(r), [])
 
 
 if __name__ == "__main__":

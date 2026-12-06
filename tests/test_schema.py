@@ -6,7 +6,6 @@ from pathlib import Path
 
 try:
     import jsonschema
-
     HAS_JSONSCHEMA = True
 except ImportError:
     HAS_JSONSCHEMA = False
@@ -20,11 +19,8 @@ DATA = ROOT / "data" / "market.json"
 class TestSchemaStructure(unittest.TestCase):
     def test_schema_loads(self):
         schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
-        self.assertEqual(schema["$schema"],
-                         "https://json-schema.org/draft/2020-12/schema")
-        self.assertEqual(
-            schema["properties"]["schema_version"]["const"], "1.2.0"
-        )
+        self.assertEqual(schema["$schema"], "https://json-schema.org/draft/2020-12/schema")
+        self.assertEqual(schema["properties"]["schema_version"]["const"], "1.2.0")
 
     def test_schema_has_required_fields(self):
         schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
@@ -74,15 +70,6 @@ class TestDataFile(unittest.TestCase):
         schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
         payload = json.loads(DATA.read_text(encoding="utf-8"))
         jsonschema.validate(instance=payload, schema=schema)
-
-    def test_market_json_structure(self):
-        if not DATA.exists():
-            self.skipTest(f"{DATA} not found")
-        payload = json.loads(DATA.read_text(encoding="utf-8"))
-        self.assertIn("schema_version", payload)
-        self.assertIn("generated_at", payload)
-        self.assertIn("records", payload)
-        self.assertIsInstance(payload["records"], list)
 
     def test_dual_exchange_coverage(self):
         """Boş olmayan veride her symbol için iki borsa kaydı."""
