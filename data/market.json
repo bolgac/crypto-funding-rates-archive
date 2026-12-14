@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "generated_at": "2026-12-14T10:56:07Z",
+  "generated_at": "2026-12-14T15:09:53Z",
   "records": [
     {
       "timestamp": "2026-12-06T03:00:00Z",
@@ -16406,7 +16406,7 @@
       "volume_24h_usd": "45916246.72",
       "open_interest": "46195384.67",
       "fear_greed_index": 6,
-      "btc_dominance": "54.8823"
+      "btc_dominance": "53.9332"
     },
     {
       "timestamp": "2026-12-14T03:00:00Z",
@@ -16419,7 +16419,7 @@
       "volume_24h_usd": "37205154.24",
       "open_interest": "40152620.20",
       "fear_greed_index": 6,
-      "btc_dominance": "54.8823"
+      "btc_dominance": "53.9332"
     },
     {
       "timestamp": "2026-12-14T03:00:00Z",
@@ -16432,7 +16432,7 @@
       "volume_24h_usd": "141889743.51",
       "open_interest": "241640558.04",
       "fear_greed_index": 6,
-      "btc_dominance": "54.8823"
+      "btc_dominance": "53.9332"
     },
     {
       "timestamp": "2026-12-14T03:00:00Z",
@@ -16445,7 +16445,7 @@
       "volume_24h_usd": "7499148555.93",
       "open_interest": "5051048755.84",
       "fear_greed_index": 6,
-      "btc_dominance": "54.8823"
+      "btc_dominance": "53.9332"
     },
     {
       "timestamp": "2026-12-14T03:00:00Z",
@@ -16458,7 +16458,7 @@
       "volume_24h_usd": "139756680.27",
       "open_interest": "102500096.04",
       "fear_greed_index": 6,
-      "btc_dominance": "54.8823"
+      "btc_dominance": "53.9332"
     },
     {
       "timestamp": "2026-12-14T03:00:00Z",
@@ -16471,7 +16471,7 @@
       "volume_24h_usd": "18914246.13",
       "open_interest": "19816303.54",
       "fear_greed_index": 6,
-      "btc_dominance": "54.8823"
+      "btc_dominance": "53.9332"
     },
     {
       "timestamp": "2026-12-14T03:00:00Z",
@@ -16484,7 +16484,7 @@
       "volume_24h_usd": "3525008008.52",
       "open_interest": "3843612029.99",
       "fear_greed_index": 6,
-      "btc_dominance": "54.8823"
+      "btc_dominance": "53.9332"
     },
     {
       "timestamp": "2026-12-14T03:00:00Z",
@@ -16497,7 +16497,7 @@
       "volume_24h_usd": "45318082.42",
       "open_interest": "50567457.15",
       "fear_greed_index": 6,
-      "btc_dominance": "54.8823"
+      "btc_dominance": "53.9332"
     },
     {
       "timestamp": "2026-12-14T03:00:00Z",
@@ -16510,7 +16510,7 @@
       "volume_24h_usd": "71307025.10",
       "open_interest": "40446085.78",
       "fear_greed_index": 6,
-      "btc_dominance": "54.8823"
+      "btc_dominance": "53.9332"
     },
     {
       "timestamp": "2026-12-14T03:00:00Z",
@@ -16523,7 +16523,7 @@
       "volume_24h_usd": "739945244.20",
       "open_interest": "556162231.52",
       "fear_greed_index": 6,
-      "btc_dominance": "54.8823"
+      "btc_dominance": "53.9332"
     },
     {
       "timestamp": "2026-12-14T03:00:00Z",
@@ -16536,7 +16536,7 @@
       "volume_24h_usd": "41574716.39",
       "open_interest": "48221185.21",
       "fear_greed_index": 6,
-      "btc_dominance": "54.8823"
+      "btc_dominance": "53.9332"
     },
     {
       "timestamp": "2026-12-14T03:00:00Z",
@@ -16548,8 +16548,8 @@
       "mark_price": "0.78540000",
       "volume_24h_usd": "272453709.12",
       "open_interest": "188246773.91",
-      "fear_greed_index": null,
-      "btc_dominance": "55.0183"
+      "fear_greed_index": 6,
+      "btc_dominance": "53.9332"
     },
     {
       "timestamp": "2026-12-14T03:00:00Z",
@@ -16588,7 +16588,7 @@
       "volume_24h_usd": "20473601.66",
       "open_interest": "30223454.01",
       "fear_greed_index": 6,
-      "btc_dominance": "54.8823"
+      "btc_dominance": "53.9332"
     },
     {
       "timestamp": "2026-12-14T03:00:00Z",
@@ -16601,7 +16601,7 @@
       "volume_24h_usd": "10364412.17",
       "open_interest": "30280072.70",
       "fear_greed_index": 6,
-      "btc_dominance": "54.8823"
+      "btc_dominance": "53.9332"
     },
     {
       "timestamp": "2026-12-14T03:00:00Z",
@@ -16614,7 +16614,7 @@
       "volume_24h_usd": "11025823.75",
       "open_interest": "70854967.27",
       "fear_greed_index": 6,
-      "btc_dominance": "54.8823"
+      "btc_dominance": "53.9332"
     },
     {
       "timestamp": "2026-12-14T03:00:00Z",
@@ -16627,7 +16627,7 @@
       "volume_24h_usd": "2351250831.57",
       "open_interest": "3483453612.93",
       "fear_greed_index": 6,
-      "btc_dominance": "54.8823"
+      "btc_dominance": "53.9332"
     },
     {
       "timestamp": "2026-12-14T03:00:00Z",
@@ -16640,7 +16640,7 @@
       "volume_24h_usd": "36936491.43",
       "open_interest": "46344736.14",
       "fear_greed_index": 6,
-      "btc_dominance": "54.8823"
+      "btc_dominance": "53.9332"
     },
     {
       "timestamp": "2026-12-14T03:00:00Z",
@@ -16653,7 +16653,7 @@
       "volume_24h_usd": "5817539.83",
       "open_interest": "12340838.02",
       "fear_greed_index": 6,
-      "btc_dominance": "54.8823"
+      "btc_dominance": "53.9332"
     },
     {
       "timestamp": "2026-12-14T03:00:00Z",
@@ -16666,7 +16666,7 @@
       "volume_24h_usd": "829956051.54",
       "open_interest": "1068781949.03",
       "fear_greed_index": 6,
-      "btc_dominance": "54.8823"
+      "btc_dominance": "53.9332"
     },
     {
       "timestamp": "2026-12-14T03:00:00Z",
@@ -16679,7 +16679,7 @@
       "volume_24h_usd": "13073781.33",
       "open_interest": "30953316.92",
       "fear_greed_index": 6,
-      "btc_dominance": "54.8823"
+      "btc_dominance": "53.9332"
     },
     {
       "timestamp": "2026-12-14T03:00:00Z",
@@ -16692,7 +16692,7 @@
       "volume_24h_usd": "24721389.67",
       "open_interest": "41520848.00",
       "fear_greed_index": 6,
-      "btc_dominance": "54.8823"
+      "btc_dominance": "53.9332"
     },
     {
       "timestamp": "2026-12-14T03:00:00Z",
@@ -16705,7 +16705,7 @@
       "volume_24h_usd": "239023205.25",
       "open_interest": "289831010.43",
       "fear_greed_index": 6,
-      "btc_dominance": "54.8823"
+      "btc_dominance": "53.9332"
     },
     {
       "timestamp": "2026-12-14T03:00:00Z",
@@ -16718,7 +16718,7 @@
       "volume_24h_usd": "13957483.31",
       "open_interest": "37025801.50",
       "fear_greed_index": 6,
-      "btc_dominance": "54.8823"
+      "btc_dominance": "53.9332"
     },
     {
       "timestamp": "2026-12-14T03:00:00Z",
@@ -16731,7 +16731,7 @@
       "volume_24h_usd": "126751637.87",
       "open_interest": "130724517.82",
       "fear_greed_index": 6,
-      "btc_dominance": "54.8823"
+      "btc_dominance": "53.9332"
     },
     {
       "timestamp": "2026-12-14T03:00:00Z",
@@ -17694,6 +17694,318 @@
       "open_interest": "130603224.85",
       "fear_greed_index": 6,
       "btc_dominance": "54.8823"
+    },
+    {
+      "timestamp": "2026-12-14T18:00:00Z",
+      "granularity": "1h",
+      "exchange": "binance+binance-futures+binance-spot+binance-oi+coingecko+alternative.me",
+      "symbol": "ADAUSDT",
+      "funding_rate": "0.00000787",
+      "funding_rate_8h_pct": "0.00078700",
+      "mark_price": "0.12411648",
+      "volume_24h_usd": "7690370.26",
+      "open_interest": "47963052.73",
+      "fear_greed_index": 6,
+      "btc_dominance": "53.9332"
+    },
+    {
+      "timestamp": "2026-12-14T18:00:00Z",
+      "granularity": "1h",
+      "exchange": "binance+binance-futures+binance-spot+binance-oi+coingecko+alternative.me",
+      "symbol": "AVAXUSDT",
+      "funding_rate": "0.00003997",
+      "funding_rate_8h_pct": "0.00399700",
+      "mark_price": "5.75700000",
+      "volume_24h_usd": "4853187.50",
+      "open_interest": "42673008.33",
+      "fear_greed_index": 6,
+      "btc_dominance": "53.9332"
+    },
+    {
+      "timestamp": "2026-12-14T18:00:00Z",
+      "granularity": "1h",
+      "exchange": "binance+binance-futures+binance-spot+binance-oi+coingecko+alternative.me",
+      "symbol": "BNBUSDT",
+      "funding_rate": "0.00006453",
+      "funding_rate_8h_pct": "0.00645300",
+      "mark_price": "448.11000000",
+      "volume_24h_usd": "40138830.11",
+      "open_interest": "244628966.88",
+      "fear_greed_index": 6,
+      "btc_dominance": "53.9332"
+    },
+    {
+      "timestamp": "2026-12-14T18:00:00Z",
+      "granularity": "1h",
+      "exchange": "binance+binance-futures+binance-spot+binance-oi+coingecko+alternative.me",
+      "symbol": "BTCUSDT",
+      "funding_rate": "0.00003018",
+      "funding_rate_8h_pct": "0.00301800",
+      "mark_price": "46923.50000000",
+      "volume_24h_usd": "872854589.32",
+      "open_interest": "4972407232.01",
+      "fear_greed_index": 6,
+      "btc_dominance": "53.9332"
+    },
+    {
+      "timestamp": "2026-12-14T18:00:00Z",
+      "granularity": "1h",
+      "exchange": "binance+binance-futures+binance-spot+binance-oi+coingecko+alternative.me",
+      "symbol": "DOGEUSDT",
+      "funding_rate": "0.00000361",
+      "funding_rate_8h_pct": "0.00036100",
+      "mark_price": "0.04768292",
+      "volume_24h_usd": "21118141.81",
+      "open_interest": "99416537.62",
+      "fear_greed_index": 6,
+      "btc_dominance": "53.9332"
+    },
+    {
+      "timestamp": "2026-12-14T18:00:00Z",
+      "granularity": "1h",
+      "exchange": "binance+binance-futures+binance-spot+binance-oi+coingecko+alternative.me",
+      "symbol": "DOTUSDT",
+      "funding_rate": "0.00001480",
+      "funding_rate_8h_pct": "0.00148000",
+      "mark_price": "0.56494201",
+      "volume_24h_usd": "2140897.27",
+      "open_interest": "21578300.68",
+      "fear_greed_index": 6,
+      "btc_dominance": "53.9332"
+    },
+    {
+      "timestamp": "2026-12-14T18:00:00Z",
+      "granularity": "1h",
+      "exchange": "binance+binance-futures+binance-spot+binance-oi+coingecko+alternative.me",
+      "symbol": "ETHUSDT",
+      "funding_rate": "0.00000364",
+      "funding_rate_8h_pct": "0.00036400",
+      "mark_price": "1464.02262016",
+      "volume_24h_usd": "377899181.95",
+      "open_interest": "3924189822.34",
+      "fear_greed_index": 6,
+      "btc_dominance": "53.9332"
+    },
+    {
+      "timestamp": "2026-12-14T18:00:00Z",
+      "granularity": "1h",
+      "exchange": "binance+binance-futures+binance-spot+binance-oi+coingecko+alternative.me",
+      "symbol": "LINKUSDT",
+      "funding_rate": "0.00010000",
+      "funding_rate_8h_pct": "0.01000000",
+      "mark_price": "7.25700000",
+      "volume_24h_usd": "8219818.93",
+      "open_interest": "50932243.09",
+      "fear_greed_index": 6,
+      "btc_dominance": "53.9332"
+    },
+    {
+      "timestamp": "2026-12-14T18:00:00Z",
+      "granularity": "1h",
+      "exchange": "binance+binance-futures+binance-spot+binance-oi+coingecko+alternative.me",
+      "symbol": "LTCUSDT",
+      "funding_rate": "0.00004644",
+      "funding_rate_8h_pct": "0.00464400",
+      "mark_price": "39.90000000",
+      "volume_24h_usd": "12186048.03",
+      "open_interest": "39810772.71",
+      "fear_greed_index": 6,
+      "btc_dominance": "53.9332"
+    },
+    {
+      "timestamp": "2026-12-14T18:00:00Z",
+      "granularity": "1h",
+      "exchange": "binance+binance-futures+binance-spot+binance-oi+coingecko+alternative.me",
+      "symbol": "SOLUSDT",
+      "funding_rate": "0.00001148",
+      "funding_rate_8h_pct": "0.00114800",
+      "mark_price": "57.96000000",
+      "volume_24h_usd": "128581627.59",
+      "open_interest": "542838175.06",
+      "fear_greed_index": 6,
+      "btc_dominance": "53.9332"
+    },
+    {
+      "timestamp": "2026-12-14T18:00:00Z",
+      "granularity": "1h",
+      "exchange": "binance+binance-futures+binance-spot+binance-oi+coingecko+alternative.me",
+      "symbol": "SUIUSDT",
+      "funding_rate": "-0.00002646",
+      "funding_rate_8h_pct": "-0.00264600",
+      "mark_price": "0.58150000",
+      "volume_24h_usd": "6997680.17",
+      "open_interest": "48899142.88",
+      "fear_greed_index": 6,
+      "btc_dominance": "53.9332"
+    },
+    {
+      "timestamp": "2026-12-14T18:00:00Z",
+      "granularity": "1h",
+      "exchange": "binance+binance-futures+binance-spot+binance-oi+coingecko+alternative.me",
+      "symbol": "XRPUSDT",
+      "funding_rate": "-0.00003600",
+      "funding_rate_8h_pct": "-0.00360000",
+      "mark_price": "0.77905269",
+      "volume_24h_usd": "56848783.14",
+      "open_interest": "192865969.40",
+      "fear_greed_index": 6,
+      "btc_dominance": "53.9332"
+    },
+    {
+      "timestamp": "2026-12-14T18:00:00Z",
+      "granularity": "1h",
+      "exchange": "bybit+bybit-futures+bybit-spot+bybit-oi+coingecko+alternative.me",
+      "symbol": "ADAUSDT",
+      "funding_rate": "0.00005280",
+      "funding_rate_8h_pct": "0.00528000",
+      "mark_price": "0.12410000",
+      "volume_24h_usd": "25722451.20",
+      "open_interest": "30529192.45",
+      "fear_greed_index": 6,
+      "btc_dominance": "53.9332"
+    },
+    {
+      "timestamp": "2026-12-14T18:00:00Z",
+      "granularity": "1h",
+      "exchange": "bybit+bybit-futures+bybit-spot+bybit-oi+coingecko+alternative.me",
+      "symbol": "AVAXUSDT",
+      "funding_rate": "0.00002272",
+      "funding_rate_8h_pct": "0.00227200",
+      "mark_price": "5.75400000",
+      "volume_24h_usd": "9021231.69",
+      "open_interest": "29900682.87",
+      "fear_greed_index": 6,
+      "btc_dominance": "53.9332"
+    },
+    {
+      "timestamp": "2026-12-14T18:00:00Z",
+      "granularity": "1h",
+      "exchange": "bybit+bybit-futures+bybit-spot+bybit-oi+coingecko+alternative.me",
+      "symbol": "BNBUSDT",
+      "funding_rate": "0.00010000",
+      "funding_rate_8h_pct": "0.01000000",
+      "mark_price": "447.40000000",
+      "volume_24h_usd": "12165038.31",
+      "open_interest": "70950253.43",
+      "fear_greed_index": 6,
+      "btc_dominance": "53.9332"
+    },
+    {
+      "timestamp": "2026-12-14T18:00:00Z",
+      "granularity": "1h",
+      "exchange": "bybit+bybit-futures+bybit-spot+bybit-oi+coingecko+alternative.me",
+      "symbol": "BTCUSDT",
+      "funding_rate": "0.00003378",
+      "funding_rate_8h_pct": "0.00337800",
+      "mark_price": "46940.00000000",
+      "volume_24h_usd": "2885728359.59",
+      "open_interest": "3370213469.38",
+      "fear_greed_index": 6,
+      "btc_dominance": "53.9332"
+    },
+    {
+      "timestamp": "2026-12-14T18:00:00Z",
+      "granularity": "1h",
+      "exchange": "bybit+bybit-futures+bybit-spot+bybit-oi+coingecko+alternative.me",
+      "symbol": "DOGEUSDT",
+      "funding_rate": "0.00005707",
+      "funding_rate_8h_pct": "0.00570700",
+      "mark_price": "0.04769000",
+      "volume_24h_usd": "34255847.25",
+      "open_interest": "45427249.23",
+      "fear_greed_index": 6,
+      "btc_dominance": "53.9332"
+    },
+    {
+      "timestamp": "2026-12-14T18:00:00Z",
+      "granularity": "1h",
+      "exchange": "bybit+bybit-futures+bybit-spot+bybit-oi+coingecko+alternative.me",
+      "symbol": "DOTUSDT",
+      "funding_rate": "0.00001300",
+      "funding_rate_8h_pct": "0.00130000",
+      "mark_price": "0.56490000",
+      "volume_24h_usd": "8719414.17",
+      "open_interest": "12329048.14",
+      "fear_greed_index": 6,
+      "btc_dominance": "53.9332"
+    },
+    {
+      "timestamp": "2026-12-14T18:00:00Z",
+      "granularity": "1h",
+      "exchange": "bybit+bybit-futures+bybit-spot+bybit-oi+coingecko+alternative.me",
+      "symbol": "ETHUSDT",
+      "funding_rate": "0.00004883",
+      "funding_rate_8h_pct": "0.00488300",
+      "mark_price": "1463.94000000",
+      "volume_24h_usd": "1179491358.64",
+      "open_interest": "1120020001.42",
+      "fear_greed_index": 6,
+      "btc_dominance": "53.9332"
+    },
+    {
+      "timestamp": "2026-12-14T18:00:00Z",
+      "granularity": "1h",
+      "exchange": "bybit+bybit-futures+bybit-spot+bybit-oi+coingecko+alternative.me",
+      "symbol": "LINKUSDT",
+      "funding_rate": "0.00004128",
+      "funding_rate_8h_pct": "0.00412800",
+      "mark_price": "7.25500000",
+      "volume_24h_usd": "17741569.60",
+      "open_interest": "31384556.86",
+      "fear_greed_index": 6,
+      "btc_dominance": "53.9332"
+    },
+    {
+      "timestamp": "2026-12-14T18:00:00Z",
+      "granularity": "1h",
+      "exchange": "bybit+bybit-futures+bybit-spot+bybit-oi+coingecko+alternative.me",
+      "symbol": "LTCUSDT",
+      "funding_rate": "0.00008218",
+      "funding_rate_8h_pct": "0.00821800",
+      "mark_price": "39.92000000",
+      "volume_24h_usd": "18793607.97",
+      "open_interest": "40108973.30",
+      "fear_greed_index": 6,
+      "btc_dominance": "53.9332"
+    },
+    {
+      "timestamp": "2026-12-14T18:00:00Z",
+      "granularity": "1h",
+      "exchange": "bybit+bybit-futures+bybit-spot+bybit-oi+coingecko+alternative.me",
+      "symbol": "SOLUSDT",
+      "funding_rate": "-0.00003285",
+      "funding_rate_8h_pct": "-0.00328500",
+      "mark_price": "57.94700000",
+      "volume_24h_usd": "290914074.09",
+      "open_interest": "294493051.35",
+      "fear_greed_index": 6,
+      "btc_dominance": "53.9332"
+    },
+    {
+      "timestamp": "2026-12-14T18:00:00Z",
+      "granularity": "1h",
+      "exchange": "bybit+bybit-futures+bybit-spot+bybit-oi+coingecko+alternative.me",
+      "symbol": "SUIUSDT",
+      "funding_rate": "0.00000912",
+      "funding_rate_8h_pct": "0.00091200",
+      "mark_price": "0.58117000",
+      "volume_24h_usd": "17297799.71",
+      "open_interest": "37394796.67",
+      "fear_greed_index": 6,
+      "btc_dominance": "53.9332"
+    },
+    {
+      "timestamp": "2026-12-14T18:00:00Z",
+      "granularity": "1h",
+      "exchange": "bybit+bybit-futures+bybit-spot+bybit-oi+coingecko+alternative.me",
+      "symbol": "XRPUSDT",
+      "funding_rate": "0.00000209",
+      "funding_rate_8h_pct": "0.00020900",
+      "mark_price": "0.77860000",
+      "volume_24h_usd": "152566078.24",
+      "open_interest": "132494512.89",
+      "fear_greed_index": 6,
+      "btc_dominance": "53.9332"
     }
   ]
 }
