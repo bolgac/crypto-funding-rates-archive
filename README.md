@@ -6,15 +6,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/bolgac/crypto-funding-rates-archive/stargazers">
-    <img alt="GitHub Stars" src="https://img.shields.io/github/stars/bolgac/crypto-funding-rates-archive?style=for-the-badge&logo=github">
-  </a>
   <a href="https://github.com/bolgac/crypto-funding-rates-archive/commits/main">
     <img alt="Last Commit" src="https://img.shields.io/github/last-commit/bolgac/crypto-funding-rates-archive?style=for-the-badge&logo=git">
   </a>
   <img alt="Automated Sync" src="https://img.shields.io/badge/sync-hourly%20automated-brightgreen?style=for-the-badge&logo=githubactions">
-  <img alt="Zero Runtime Dependencies" src="https://img.shields.io/badge/runtime%20deps-zero-blueviolet?style=for-the-badge&logo=python">
-  <img alt="Schema Version" src="https://img.shields.io/badge/schema-v1.2.0-informational?style=for-the-badge">
+ <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white">
   <a href="./LICENSE">
     <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue?style=for-the-badge">
   </a>
